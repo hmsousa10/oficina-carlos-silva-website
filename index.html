@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Silva & Alexandra Pires — Oficina de Confiança em Chaves</title>
+    <meta name="description" content="A oficina que trata o seu carro como se fosse nosso. Honestidade, preços justos e carro lavado à saída. Em Chaves, Portugal.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+</head>
+<body data-page="home" class="loading">
+
+<main>
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero">
+        <div class="hero-bg">
+            <div class="hero-shape hero-shape-1"></div>
+            <div class="hero-shape hero-shape-2"></div>
+            <div class="hero-shape hero-shape-3"></div>
+            <div class="hero-glow"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                <span>4.4 no Google · 95+ avaliações positivas</span>
+            </div>
+            <h1 class="hero-title">
+                A oficina que trata<br>o seu carro
+                <span class="gradient-text">como se fosse nosso.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Honestidade, preços justos e o seu carro lavado à saída.<br>
+                Em Chaves, ao serviço de quem viaja — desde sempre.
+            </p>
+            <div class="hero-ctas">
+                <a href="contacto.html" class="btn btn-primary">Marcar Serviço <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:+351276107091" class="btn btn-outline"><i class="fas fa-phone-volume"></i> Emergência 24h</a>
+            </div>
+            <div class="hero-languages">
+                <span class="lang-tag">🇵🇹 Português</span>
+                <span class="lang-tag">🇪🇸 Español</span>
+                <span class="lang-tag">🇬🇧 English</span>
+                <span class="lang-label">— Falamos a sua língua</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ===================== STATS ===================== -->
+    <section class="stats-section" id="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <span class="stat-number"><span class="counter" data-target="20">0</span><span class="stat-suffix">+</span></span>
+                <span class="stat-label">Anos de Experiência</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number"><span class="counter" data-target="5000">0</span><span class="stat-suffix">+</span></span>
+                <span class="stat-label">Carros Reparados</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">4.4 <i class="fas fa-star" style="color:var(--accent);font-size:.6em"></i></span>
+                <span class="stat-label">Avaliação Google</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number"><span class="counter" data-target="95">0</span><span class="stat-suffix">+</span></span>
+                <span class="stat-label">Clientes Satisfeitos</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TRUST BADGES ===================== -->
+    <section class="trust-strip">
+        <div class="container">
+            <div class="trust-strip-grid">
+                <div class="trust-badge-item">
+                    <i class="fas fa-shield-heart"></i>
+                    <span>Orçamento Sem Compromisso</span>
+                </div>
+                <div class="trust-badge-divider"></div>
+                <div class="trust-badge-item">
+                    <i class="fas fa-car-wash"></i>
+                    <span>Carro Lavado à Saída</span>
+                </div>
+                <div class="trust-badge-divider"></div>
+                <div class="trust-badge-item">
+                    <i class="fas fa-phone-volume"></i>
+                    <span>Emergência 24 Horas</span>
+                </div>
+                <div class="trust-badge-divider"></div>
+                <div class="trust-badge-item">
+                    <i class="fas fa-route"></i>
+                    <span>Na Rota N2 · Chaves</span>
+                </div>
+                <div class="trust-badge-divider"></div>
+                <div class="trust-badge-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>Honestidade Garantida</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SERVICES PREVIEW ===================== -->
+    <section class="section section-alt">
+        <div class="container">
+            <span class="section-label">O QUE FAZEMOS</span>
+            <h2 class="section-title">Os Nossos <span class="gradient-text">Serviços</span></h2>
+            <p class="section-description">Tudo o que o seu carro precisa, num só lugar. Da mecânica geral ao restauro de clássicos.</p>
+            <div class="services-grid" style="grid-template-columns:repeat(4,1fr)">
+                <div class="service-card fade-in" data-service="mecanica">
+                    <div class="service-icon"><i class="fas fa-wrench"></i></div>
+                    <h3>Mecânica Geral</h3>
+                    <p>Revisões, manutenção preventiva e reparações de motor.</p>
+                </div>
+                <div class="service-card fade-in" data-service="diagnostico">
+                    <div class="service-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Diagnóstico Eletrónico</h3>
+                    <p>Equipamento de última geração para problemas complexos.</p>
+                </div>
+                <div class="service-card fade-in" data-service="classicos">
+                    <div class="service-icon"><i class="fas fa-car-side"></i></div>
+                    <h3>Carros Clássicos</h3>
+                    <p>O seu clássico está em mãos de especialistas.</p>
+                </div>
+                <div class="service-card fade-in" data-service="resgate">
+                    <div class="service-icon"><i class="fas fa-truck-fast"></i></div>
+                    <h3>Resgate 24h</h3>
+                    <p>Reboque e assistência a qualquer hora do dia.</p>
+                </div>
+            </div>
+            <div class="section-cta">
+                <a href="servicos.html" class="btn btn-outline">Ver Todos os Serviços <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE PREVIEW ===================== -->
+    <section class="section">
+        <div class="container">
+            <span class="section-label">MAIS DO QUE UMA OFICINA</span>
+            <h2 class="section-title">Uma Experiência <span class="gradient-text">Diferente</span></h2>
+            <p class="section-description">Não somos apenas mecânicos. Somos a equipa que transforma uma ida à oficina numa surpresa agradável.</p>
+            <div class="experience-grid">
+                <div class="exp-card fade-in">
+                    <div class="exp-number">01</div>
+                    <div class="exp-icon"><i class="fas fa-concierge-bell"></i></div>
+                    <h3>O "Check-Out de Hotel"</h3>
+                    <p>Carro lavado, ambientador novo, cartão de agradecimento e relatório visual do estado geral.</p>
+                    <ul class="exp-features">
+                        <li><i class="fas fa-check"></i> Carro lavado por dentro e por fora</li>
+                        <li><i class="fas fa-check"></i> Cartão personalizado do Carlos</li>
+                    </ul>
+                </div>
+                <div class="exp-card exp-card-featured fade-in">
+                    <div class="exp-badge">Favorito</div>
+                    <div class="exp-number">02</div>
+                    <div class="exp-icon"><i class="fas fa-mug-hot"></i></div>
+                    <h3>Sala de Espera Premium</h3>
+                    <p>Café gratuito, Wi-Fi, produtos locais de Chaves e um mural onde viajantes deixam a sua marca.</p>
+                    <ul class="exp-features">
+                        <li><i class="fas fa-check"></i> Café e água gratuitos</li>
+                        <li><i class="fas fa-check"></i> Mural dos Viajantes</li>
+                    </ul>
+                </div>
+                <div class="exp-card fade-in">
+                    <div class="exp-number">03</div>
+                    <div class="exp-icon"><i class="fas fa-gift"></i></div>
+                    <h3>Kit do Viajante</h3>
+                    <p>Cada turista recebe: garrafa de água, pastel de Chaves, mapa turístico e ímã com SOS.</p>
+                    <ul class="exp-features">
+                        <li><i class="fas fa-check"></i> Pastel de Chaves de oferta</li>
+                        <li><i class="fas fa-check"></i> Ímã com número de emergência</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MARCAS ESPECIALIZADAS MARQUEE ===================== -->
+    <section class="brands-marquee-section">
+        <div class="brands-marquee-label">ESPECIALISTAS EM</div>
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> BMW / ///M</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Mercedes-Benz</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Volkswagen</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Audi</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Porsche</div>
+                <div class="marquee-item"><i class="fas fa-car-side"></i> Clássicos</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Renault</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Peugeot</div>
+                <!-- Duplicate for infinite scroll -->
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> BMW / ///M</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Mercedes-Benz</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Volkswagen</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Audi</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Porsche</div>
+                <div class="marquee-item"><i class="fas fa-car-side"></i> Clássicos</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Renault</div>
+                <div class="marquee-item"><i class="fas fa-car-alt"></i> Peugeot</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS PREVIEW ===================== -->
+    <section class="section section-alt">
+        <div class="container">
+            <span class="section-label">O QUE DIZEM DE NÓS</span>
+            <h2 class="section-title">Palavras dos Nossos <span class="gradient-text">Clientes</span></h2>
+            <div class="testimonials-grid" style="margin-bottom:0">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Chegaram em poucos minutos para ajudar e logo nos colocaram na estrada. Oficina impecavelmente limpa."</p>
+                    <div class="testimonial-author"><div class="author-avatar">AO</div><div class="author-info"><strong>Aaron O'Keeffe</strong><span><i class="fab fa-google"></i> Google · 🇬🇧</span></div></div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Ótima oficina. Muito profissionais, sérios e prestativos, começando pelo Carlos até aos funcionários."</p>
+                    <div class="testimonial-author"><div class="author-avatar">MG</div><div class="author-info"><strong>Manuel G C.</strong><span><i class="fab fa-google"></i> Google · 🇪🇸</span></div></div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Recomendo a 100%! Ótimos profissionais. Reparação rápida e eficaz. Equipa super simpática e disponível!"</p>
+                    <div class="testimonial-author"><div class="author-avatar">BV</div><div class="author-info"><strong>Beatriz Valverde</strong><span><i class="fab fa-google"></i> Google Review</span></div></div>
+                </div>
+            </div>
+            <div class="section-cta">
+                <a href="testemunhos.html" class="btn btn-outline">Ver Mais Testemunhos <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== WORKSHOP SHOWCASE ===================== -->
+    <section class="section">
+        <div class="container">
+            <div class="workshop-showcase">
+                <div class="workshop-gallery fade-in">
+                    <div class="workshop-image-card">
+                        <img src="assets/oficina-exterior.png" alt="Exterior da oficina em Chaves" class="workshop-img" loading="lazy">
+                        <div class="workshop-image-caption">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>O nosso exterior — Chaves, Rota N2</span>
+                        </div>
+                    </div>
+                    <div class="workshop-image-card">
+                        <img src="assets/oficina-interior.png" alt="Interior espaçoso com elevadores e carros clássicos" class="workshop-img" loading="lazy">
+                        <div class="workshop-image-caption">
+                            <i class="fas fa-wrench"></i>
+                            <span>O nosso interior — amplo e equipado</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="workshop-showcase-text fade-in">
+                    <span class="section-label">CONHEÇA O NOSSO ESPAÇO</span>
+                    <h2>Um espaço de <span class="gradient-text">confiança</span></h2>
+                    <p>
+                        A nossa oficina não é um mistério — é um espaço aberto, limpo e organizado, 
+                        onde cada cliente pode ver exatamente o que fazemos. Porque a transparência 
+                        começa à porta.
+                    </p>
+                    <ul class="workshop-showcase-features">
+                        <li><i class="fas fa-check-circle"></i> Espaço amplo e impecavelmente limpo</li>
+                        <li><i class="fas fa-check-circle"></i> Equipamento moderno e profissional</li>
+                        <li><i class="fas fa-check-circle"></i> Sala de espera com café e Wi-Fi</li>
+                        <li><i class="fas fa-check-circle"></i> Na rota N2, a 10 min da fronteira</li>
+                    </ul>
+                    <a href="sobre.html" class="btn btn-outline">Conhecer a Nossa História <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== LOCATION MAP ===================== -->
+    <section class="section section-alt">
+        <div class="container">
+            <span class="section-label">ONDE ESTAMOS</span>
+            <h2 class="section-title">Fácil de <span class="gradient-text">Encontrar</span></h2>
+            <p class="section-description">Na Zona Industrial da Cocanha, em Chaves — a 10 minutos da fronteira com Espanha. Estacionamento gratuito.</p>
+            <div class="map-card fade-in">
+                <div class="map-wrapper">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.6!2d-7.4745967!3d41.7679982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd3addcf71081c3b%3A0xca36ff8c7184fb88!2sCarlos%20Silva%20%26%20Alexandra%20Pires%2C%20Lda!5e0!3m2!1spt-PT!2spt!4v1"
+                        width="100%" height="340" style="border:0;display:block;border-radius:16px 16px 0 0" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Localização da Oficina Carlos Silva & Alexandra Pires em Chaves">
+                    </iframe>
+                </div>
+                <div class="map-card-footer">
+                    <div class="map-card-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Zona Industrial da Cocanha, Lote 8</strong>
+                            <span>5400-570 Chaves, Vila Real · Portugal</span>
+                        </div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/zb2Mt1xPaHAtb6t86" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="home-map-directions-btn">
+                        <i class="fas fa-directions"></i> Como Chegar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CTA BANNER ===================== -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Precisa de ajuda com o <span class="gradient-text">seu carro</span>?</h2>
+            <p>Fale connosco hoje — sem compromisso, sem surpresas.</p>
+            <div class="cta-btns">
+                <a href="contacto.html" class="btn btn-primary">Contactar Agora <i class="fas fa-arrow-right"></i></a>
+                <a href="tel:+351276107091" class="btn btn-outline"><i class="fas fa-phone"></i> Ligar</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto — Carlos Silva & Alexandra Pires, Oficina Chaves</title>
+    <meta name="description" content="Contacte a oficina Carlos Silva em Chaves. Telefone, WhatsApp, email ou formulário. Emergências 24h. Respondemos em menos de 2 horas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body data-page="contacto" class="loading">
+
+<main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Início</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Contacto</span>
+            </div>
+            <h1>Fale <span class="gradient-text">Connosco</span></h1>
+            <p>Estamos sempre disponíveis para si. Escolha a forma de contacto que preferir.</p>
+        </div>
+    </section>
+
+    <!-- Quick Contact Buttons -->
+    <section class="section">
+        <div class="container">
+            <div class="quick-grid">
+                <a href="tel:+351276107091" class="quick-card fade-in" id="qc-phone">
+                    <i class="fas fa-phone-volume"></i>
+                    <h3>Ligar Agora</h3>
+                    <p>+351 276 107 091</p>
+                    <span class="quick-tag">Resposta imediata</span>
+                </a>
+                <a href="https://wa.me/351276107091?text=Olá! Gostaria de informações sobre os vossos serviços." target="_blank" rel="noopener noreferrer" class="quick-card quick-card-wa fade-in" id="qc-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>Envie mensagem a qualquer hora</p>
+                    <span class="quick-tag">Responde em minutos</span>
+                </a>
+                <a href="mailto:carlosalexandraauto@gmail.com" class="quick-card fade-in" id="qc-email">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>carlosalexandraauto@gmail.com</p>
+                    <span class="quick-tag">Resposta em &lt; 2 horas</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form + Sidebar -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <form id="contact-form" class="contact-form fade-in">
+                    <h3><i class="fas fa-paper-plane"></i> Envie-nos uma Mensagem</h3>
+                    <p class="form-subtitle">Preencha o formulário abaixo e receba resposta diretamente no seu email ou telefone.</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-name">Nome Completo *</label>
+                            <input type="text" id="form-name" name="name" required placeholder="O seu nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="form-phone">Telefone *</label>
+                            <input type="tel" id="form-phone" name="phone" required placeholder="+351 000 000 000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-email">Email *</label>
+                        <input type="email" id="form-email" name="email" required placeholder="o.seu@email.pt">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-service">Serviço Pretendido</label>
+                            <select id="form-service" name="service">
+                                <option value="">Selecione um serviço...</option>
+                                <option value="mecanica">Mecânica Geral</option>
+                                <option value="diagnostico">Diagnóstico Eletrónico</option>
+                                <option value="travoes">Travões e Suspensão</option>
+                                <option value="ac">Ar Condicionado</option>
+                                <option value="pneus">Pneus e Alinhamento</option>
+                                <option value="classicos">Carros Clássicos</option>
+                                <option value="inspecao">Inspeção Pré-Compra</option>
+                                <option value="resgate">Resgate / Reboque</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-contact-pref">Contacto Preferido</label>
+                            <select id="form-contact-pref" name="contact_preference">
+                                <option value="telefone">📞 Telefone</option>
+                                <option value="whatsapp">💬 WhatsApp</option>
+                                <option value="email">📧 Email</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-car">Marca / Modelo / Ano do Carro</label>
+                        <input type="text" id="form-car" name="car" placeholder="Ex: VW Golf 1.6 TDI 2018">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-message">Descrição do Problema *</label>
+                        <textarea id="form-message" name="message" rows="5" required placeholder="Descreva o problema ou o serviço que precisa. Quanto mais detalhe nos der, melhor podemos ajudar..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="form-submit">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                    </button>
+                    <p class="form-disclaimer"><i class="fas fa-lock"></i> Os seus dados são confidenciais e nunca serão partilhados.</p>
+                </form>
+
+                <!-- Sidebar -->
+                <div class="contact-sidebar fade-in">
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-clock"></i> Horário de Funcionamento</h4>
+                        <div class="hours-grid">
+                            <div class="hour-row"><span>Segunda — Sexta</span><strong>08:30 — 18:00</strong></div>
+                            <div class="hour-row"><span>Sábado</span><strong>09:00 — 13:00</strong></div>
+                            <div class="hour-row"><span>Domingo</span><strong>Fechado</strong></div>
+                            <div class="hour-row hour-emergency"><span>Emergências</span><strong>24h / 365 dias</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-map-marker-alt"></i> Onde Estamos</h4>
+                        <p>Zona Industrial da Cocanha, Lote 8<br>5400-570 Chaves, Vila Real<br>Trás-os-Montes, Portugal</p>
+                        <a href="https://maps.app.goo.gl/zb2Mt1xPaHAtb6t86" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="margin-top:14px">
+                            <i class="fas fa-directions"></i> Obter Direções
+                        </a>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-share-alt"></i> Siga-nos</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                            <a href="https://wa.me/351276107091" class="social-link social-link-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="border-color:var(--border-accent);background:linear-gradient(160deg,rgba(232,168,56,0.05) 0%,var(--bg-card) 100%)">
+                        <h4><i class="fas fa-shield-halved"></i> Garantia de Resposta</h4>
+                        <p>Comprometemo-nos a responder a todas as mensagens em <strong style="color:var(--accent)">menos de 2 horas</strong> durante o horário de funcionamento.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="section section-alt">
+        <div class="container">
+            <span class="section-label">LOCALIZAÇÃO</span>
+            <h2 class="section-title">Onde <span class="gradient-text">Estamos</span></h2>
+            <p class="section-description">Na Rota N2, em Chaves — a 10 minutos da fronteira com Espanha. Fácil acesso e estacionamento gratuito.</p>
+            <div class="map-card fade-in">
+                <div class="map-wrapper">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.6!2d-7.4745967!3d41.7679982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd3addcf71081c3b%3A0xca36ff8c7184fb88!2sCarlos%20Silva%20%26%20Alexandra%20Pires%2C%20Lda!5e0!3m2!1spt-PT!2spt!4v1"
+                        width="100%" height="380" style="border:0;display:block;border-radius:16px 16px 0 0" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Localização da Oficina Carlos Silva & Alexandra Pires em Chaves">
+                    </iframe>
+                </div>
+                <div class="map-card-footer">
+                    <div class="map-card-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Carlos Silva & Alexandra Pires, Lda</strong>
+                            <span>Zona Industrial da Cocanha, Lote 8 · 5400-570 Chaves, Portugal</span>
+                        </div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/zb2Mt1xPaHAtb6t86" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="map-directions-btn">
+                        <i class="fas fa-directions"></i> Abrir no Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container">
+            <span class="section-label">PERGUNTAS FREQUENTES</span>
+            <h2 class="section-title">Dúvidas <span class="gradient-text">Frequentes</span></h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question"><span>Quanto tempo demora uma reparação?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Depende da complexidade, mas a maioria das reparações comuns são resolvidas no próprio dia. Para situações mais complexas, informamos sempre o prazo antes de iniciar o trabalho.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Precisam de marcação prévia?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Recomendamos marcação para garantir disponibilidade, mas atendemos sempre urgências sem marcação. Ligue-nos ou envie um WhatsApp e combinamos o melhor horário.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Fazem orçamento gratuito?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Sim! Fazemos diagnóstico e orçamento sem compromisso. Só avançamos com a reparação após a sua aprovação do valor. Sem surpresas.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Trabalham com todas as marcas?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Sim, trabalhamos com todas as marcas e modelos, incluindo carros clássicos e de importação. Temos experiência especial com Mercedes, BMW, VW e marcas francesas.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Têm carro de substituição?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Temos parceria com um rent-a-car local que oferece preço especial aos nossos clientes. Perguntamos sempre se precisa quando recebemos o seu carro.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Falam espanhol e inglês?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Sim! Estando em Chaves, perto da fronteira, atendemos diariamente clientes espanhóis. Também comunicamos em inglês para turistas internacionais.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
