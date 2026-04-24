@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto — Carlos Silva & Alexandra Pires, Taller en Chaves</title>
+    <meta name="description" content="¿Necesita ayuda? Contacte con nosotros por teléfono, WhatsApp o email. Respondemos en menos de 2 horas. Taller en Chaves, cerca de la N2 y la frontera española.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contacto Carlos Silva & Alexandra Pires — Chaves">
+    <meta property="og:description" content="¿Necesita ayuda? Contacte con nosotros por teléfono, WhatsApp o email. Respondemos en < 2h.">
+    <meta property="og:image" content="../assets/oficina-exterior.png">
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body data-page="contacto" class="loading">
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb"><a href="index.html">Inicio</a><i class="fas fa-chevron-right"></i><span>Contacto</span></div>
+            <h1>Hable con <span class="gradient-text">Nosotros</span></h1>
+            <p>Listos para ayudar, ya sea una revisión programada o una urgencia en carretera.</p>
+        </div>
+    </section>
+
+    <!-- Quick Contact Buttons -->
+    <section class="section">
+        <div class="container">
+            <div class="quick-grid">
+                <a href="tel:+351935593673" class="quick-card fade-in" id="qc-phone">
+                    <i class="fas fa-phone-volume"></i>
+                    <h3>Llamar Ahora</h3>
+                    <p>+351 935 593 673</p>
+                    <span class="quick-tag">Respuesta inmediata</span>
+                </a>
+                <a href="https://wa.me/351935593673?text=¡Hola! He visto vuestra web y me gustaría obtener información sobre vuestros servicios." target="_blank" rel="noopener noreferrer" class="quick-card quick-card-wa fade-in" id="qc-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>Mensaje a cualquier hora</p>
+                    <span class="quick-tag">Responde en minutos</span>
+                </a>
+                <a href="mailto:carlosalexandraauto@gmail.com" class="quick-card fade-in" id="qc-email">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>carlosalexandraauto@gmail.com</p>
+                    <span class="quick-tag">Respuesta en &lt; 2 horas</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Formulario -->
+                <form id="contact-form" class="contact-form fade-in">
+                    <h3><i class="fas fa-paper-plane"></i> Enviar un Mensaje</h3>
+                    <p class="form-subtitle">Rellene los datos y le contactaremos en breve.</p>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-name">Nombre Completo *</label>
+                            <input type="text" id="form-name" name="name" placeholder="Ej: Juan García" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-phone">Teléfono *</label>
+                            <input type="tel" id="form-phone" name="phone" placeholder="Ej: +34 600 000 000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-email">Correo Electrónico *</label>
+                        <input type="email" id="form-email" name="email" placeholder="juan@ejemplo.com" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-service">Tipo de Servicio</label>
+                            <select id="form-service" name="service">
+                                <option value="">Seleccione un servicio...</option>
+                                <option value="mecanica">Mecánica General</option>
+                                <option value="diagnostico">Diagnóstico Electrónico</option>
+                                <option value="travoes">Frenos y Suspensión</option>
+                                <option value="ac">Aire Acondicionado</option>
+                                <option value="pneus">Neumáticos y Alineación</option>
+                                <option value="classicos">Coches Clásicos</option>
+                                <option value="inspecao">Inspección Pre-Compra</option>
+                                <option value="resgate">Rescate / Grúa</option>
+                                <option value="outro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-contact-pref">Método de contacto preferido</label>
+                            <select id="form-contact-pref" name="contact_preference">
+                                <option value="Phone">📞 Llamada</option>
+                                <option value="WhatsApp" selected>💬 WhatsApp</option>
+                                <option value="Email">📧 Email</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-car">Marca / Modelo / Año del Coche</label>
+                        <input type="text" id="form-car" name="car" placeholder="Ej: SEAT León 2018">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-message">Su Mensaje *</label>
+                        <textarea id="form-message" name="message" rows="5" required placeholder="¿Cómo podemos ayudarle?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                    </button>
+                    <p class="form-disclaimer"><i class="fas fa-lock"></i> Sus datos son confidenciales y nunca serán compartidos.</p>
+                </form>
+
+                <!-- Sidebar -->
+                <div class="contact-sidebar fade-in">
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-clock"></i> Horário de Funcionamento</h4>
+                        <div class="hours-grid">
+                            <div class="hour-row"><span>Lunes — Viernes</span><strong>08:30 — 18:00</strong></div>
+                            <div class="hour-row"><span>Sábado</span><strong>09:00 — 13:00</strong></div>
+                            <div class="hour-row"><span>Domingo</span><strong>Cerrado</strong></div>
+                            <div class="hour-row hour-emergency"><span>Urgencias</span><strong>24h / 365 días</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-map-marker-alt"></i> Dónde Estamos</h4>
+                        <p>Zona Industrial da Cocanha, Lote 8<br>5400-570 Chaves, Vila Real<br>Trás-os-Montes, Portugal</p>
+                        <a href="https://maps.app.goo.gl/zb2Mt1xPaHAtb6t86" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="margin-top:14px">
+                            <i class="fas fa-directions"></i> Cómo llegar
+                        </a>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-share-alt"></i> Síganos</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                            <a href="https://wa.me/351935593673?text=¡Hola!" class="social-link social-link-wa" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="border-color:var(--border-accent);background:linear-gradient(160deg,rgba(232,168,56,0.05) 0%,var(--bg-card) 100%)">
+                        <h4><i class="fas fa-shield-halved"></i> Garantía de Respuesta</h4>
+                        <p>Nos comprometemos a responder a todos los mensajes en <strong style="color:var(--accent)">menos de 2 horas</strong> durante el horario laboral.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="../js/components.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

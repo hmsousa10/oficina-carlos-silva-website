@@ -3,31 +3,51 @@
    Main JavaScript — Multi-Page Version + EmailJS Integration
    ================================================================ */
 
-/* ===================== EMAILJS CONFIG ===================== *
- * Para receber emails reais no Gmail, siga estes passos:
- *
- * 1. Vá a https://www.emailjs.com e crie uma conta gratuita
- * 2. Em "Email Services" → "Add New Service" → escolha "Gmail"
- *    → faça login com o Gmail da oficina → copie o Service ID
- * 3. Em "Email Templates" → "Create New Template" → configure:
- *    - Subject: "Nova mensagem de {{from_name}} — Oficina"
- *    - Content: use {{from_name}}, {{from_email}}, {{phone}},
- *      {{service}}, {{car}}, {{contact_pref}}, {{message}}
- *    → copie o Template ID
- * 4. Em "Account" → copie a Public Key
- * 5. Substitua os valores abaixo:
- * ============================================================ */
 const EMAILJS_CONFIG = {
-    publicKey:  'SUA_PUBLIC_KEY_AQUI',   // Cole a sua Public Key
-    serviceId:  'SUA_SERVICE_ID_AQUI',   // Cole o Service ID do Gmail
-    templateId: 'SUA_TEMPLATE_ID_AQUI'   // Cole o Template ID
+    publicKey:  'ATbBV3ublLsher5vQ',   
+    serviceId:  'service_qmr46kc',   
+    templateId: 'template_cm3wu5o'   
 };
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    // Language Detection
+    const path = window.location.pathname;
+    let lang = 'pt';
+    if (path.includes('/en/')) lang = 'en';
+    else if (path.includes('/es/')) lang = 'es';
+
+    const translations = {
+        pt: {
+            sending: 'A enviar...',
+            successTitle: 'Mensagem Enviada!',
+            successBody: 'Obrigado pelo seu contacto, <strong>{{name}}</strong>. Responderemos muito brevemente — normalmente em menos de 2 horas.',
+            errorTitle: 'Erro ao Enviar',
+            errorBody: 'Ocorreu um problema ao enviar a sua mensagem. Por favor, tente ligar-nos diretamente ou envie um WhatsApp.',
+            callNow: 'Ligar Agora'
+        },
+        en: {
+            sending: 'Sending...',
+            successTitle: 'Message Sent!',
+            successBody: 'Thank you for your contact, <strong>{{name}}</strong>. We will respond shortly — usually in less than 2 hours.',
+            errorTitle: 'Error Sending',
+            errorBody: 'There was a problem sending your message. Please try calling us directly or send a WhatsApp.',
+            callNow: 'Call Now'
+        },
+        es: {
+            sending: 'Enviando...',
+            successTitle: '¡Mensaje Enviado!',
+            successBody: 'Gracias por su contacto, <strong>{{name}}</strong>. Responderemos muy pronto — normalmente en menos de 2 horas.',
+            errorTitle: 'Error al Enviar',
+            errorBody: 'Ocurrió un problema al enviar su mensaje. Por favor, intente llamarnos directamente o envíe un WhatsApp.',
+            callNow: 'Llamar Ahora'
+        }
+    };
+
+    const t = translations[lang];
+
     // ===================== PRELOADER =====================
     const preloader = document.getElementById('preloader');
-
     window.addEventListener('load', () => {
         setTimeout(() => { if (preloader) preloader.classList.add('loaded'); }, 600);
     });
@@ -42,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (navbar) navbar.classList.toggle('scrolled', y > 60);
         if (backToTop) backToTop.classList.toggle('visible', y > 600);
     }
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
@@ -55,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const navMenu = document.getElementById('nav-menu');
 
     if (hamburger && navMenu) {
-        // Overlay
         const overlay = document.createElement('div');
         overlay.className = 'menu-overlay';
         overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:998;opacity:0;visibility:hidden;transition:all .3s ease;';
@@ -73,29 +91,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         hamburger.addEventListener('click', () => toggleMenu());
         overlay.addEventListener('click', () => toggleMenu(false));
-
-        // Close on link click
         navMenu.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => toggleMenu(false));
         });
     }
-
-    // ===================== SMOOTH SCROLL (same-page #hash) =====================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const id = this.getAttribute('href');
-            if (id === '#') return;
-            const target = document.querySelector(id);
-            if (target) {
-                e.preventDefault();
-                const offset = navbar ? navbar.offsetHeight + 10 : 80;
-                window.scrollTo({
-                    top: target.getBoundingClientRect().top + window.scrollY - offset,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
 
     // ===================== FADE-IN OBSERVER =====================
     const fadeEls = document.querySelectorAll('.fade-in');
@@ -109,27 +108,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ===================== COUNTER ANIMATION =====================
-    const statsSection = document.getElementById('stats-section');
-    if (statsSection) {
-        let done = false;
-        const cObs = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting && !done) {
-                done = true;
-                document.querySelectorAll('.counter').forEach(c => {
-                    const target = parseInt(c.dataset.target);
-                    const dur = 2000;
-                    const inc = target / (dur / 16);
-                    let cur = 0;
-                    (function step() {
-                        cur += inc;
-                        if (cur < target) { c.textContent = Math.floor(cur).toLocaleString('pt-PT'); requestAnimationFrame(step); }
-                        else { c.textContent = target.toLocaleString('pt-PT'); }
-                    })();
-                });
-                cObs.disconnect();
-            }
-        }, { threshold: 0.3 });
-        cObs.observe(statsSection);
+    const counters = document.querySelectorAll('.counter');
+    if (counters.length) {
+        const countObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000; // 2 seconds
+                    const step = target / (duration / 16); // 60fps
+                    
+                    let current = 0;
+                    const update = () => {
+                        current += step;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current);
+                            requestAnimationFrame(update);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    update();
+                    countObs.unobserve(counter);
+                }
+            });
+        }, { threshold: 1 });
+        counters.forEach(c => countObs.observe(c));
     }
 
     // ===================== WHATSAPP WIDGET =====================
@@ -140,46 +144,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (waFab && waChatBox) {
         waFab.addEventListener('click', () => waChatBox.classList.toggle('open'));
         if (waClose) waClose.addEventListener('click', () => waChatBox.classList.remove('open'));
-
         document.addEventListener('click', (e) => {
-            if (waChatBox.classList.contains('open') &&
-                !waChatBox.contains(e.target) &&
-                !waFab.contains(e.target)) {
+            if (waChatBox.classList.contains('open') && !waChatBox.contains(e.target) && !waFab.contains(e.target)) {
                 waChatBox.classList.remove('open');
             }
         });
     }
 
-    // ===================== FAQ ACCORDION =====================
-    document.querySelectorAll('.faq-question').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const item = btn.parentElement;
-            const wasActive = item.classList.contains('active');
-
-            // Close all
-            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-
-            // Toggle clicked
-            if (!wasActive) item.classList.add('active');
-        });
-    });
-
     // ===================== CONTACT FORM + EMAILJS =====================
     const contactForm = document.getElementById('contact-form');
-
     if (contactForm) {
-        // Initialize EmailJS if available
-        if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.publicKey !== 'SUA_PUBLIC_KEY_AQUI') {
+        if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.publicKey !== 'ATbBV3ublLsher5vQ') {
             emailjs.init(EMAILJS_CONFIG.publicKey);
         }
 
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-
             const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const originalHTML = submitBtn.innerHTML;
-
-            // Gather form data
             const formData = {
                 from_name:    contactForm.querySelector('[name="name"]')?.value || '',
                 from_email:   contactForm.querySelector('[name="email"]')?.value || '',
@@ -190,33 +171,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 message:      contactForm.querySelector('[name="message"]')?.value || ''
             };
 
-            // Loading state
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> A enviar...';
+            submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t.sending}`;
             submitBtn.disabled = true;
 
-            // Send via EmailJS or show success
             const showResult = (success, errorMsg) => {
                 contactForm.innerHTML = `
                     <div class="form-status">
                         <div class="status-icon ${success ? 'success' : 'error'}">
                             <i class="fas fa-${success ? 'check-circle' : 'exclamation-circle'}"></i>
                         </div>
-                        <h3>${success ? 'Mensagem Enviada!' : 'Erro ao Enviar'}</h3>
-                        <p>${success
-                            ? 'Obrigado pelo seu contacto, <strong>' + formData.from_name + '</strong>. Responderemos muito brevemente — normalmente em menos de 2 horas.'
-                            : 'Ocorreu um problema ao enviar a sua mensagem. Por favor, tente ligar-nos diretamente ou envie um WhatsApp.' + (errorMsg ? '<br><small>' + errorMsg + '</small>' : '')
+                        <h3>${success ? t.successTitle : t.errorTitle}</h3>
+                        <p>${success 
+                            ? t.successBody.replace('{{name}}', formData.from_name)
+                            : t.errorBody + (errorMsg ? '<br><small>' + errorMsg + '</small>' : '')
                         }</p>
-                        ${!success ? '<a href="tel:+351276107091" class="btn btn-primary"><i class="fas fa-phone"></i> Ligar Agora</a>' : ''}
+                        ${!success ? `<a href="tel:+351935593673" class="btn btn-primary"><i class="fas fa-phone"></i> ${t.callNow}</a>` : ''}
                     </div>
                 `;
             };
 
-            if (typeof emailjs !== 'undefined' && EMAILJS_CONFIG.publicKey !== 'SUA_PUBLIC_KEY_AQUI') {
+            if (typeof emailjs !== 'undefined') {
                 emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, formData)
                     .then(() => showResult(true))
                     .catch((err) => showResult(false, err?.text || ''));
             } else {
-                // Demo mode — simulate send
                 setTimeout(() => showResult(true), 1200);
             }
         });
@@ -226,54 +204,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.service-card[data-service]').forEach(card => {
         card.addEventListener('click', () => {
             const serviceValue = card.getAttribute('data-service');
-            // Navigate to contact page with service pre-selected
-            window.location.href = `contacto.html?servico=${serviceValue}`;
+            const contactPage = lang === 'pt' ? 'contacto.html' : lang === 'en' ? 'contact.html' : 'contacto.html';
+            window.location.href = `${contactPage}?servico=${serviceValue}`;
         });
     });
-
-    // ===================== PRE-SELECT SERVICE FROM URL =====================
-    const urlParams = new URLSearchParams(window.location.search);
-    const preService = urlParams.get('servico');
-    if (preService) {
-        const select = document.getElementById('form-service');
-        if (select) {
-            select.value = preService;
-            // Highlight form briefly
-            const form = document.getElementById('contact-form');
-            if (form) {
-                form.style.boxShadow = '0 0 0 2px var(--accent), 0 0 30px rgba(232,168,56,0.15)';
-                setTimeout(() => { form.style.boxShadow = ''; }, 2500);
-            }
-        }
-    }
-
-    // ===================== HERO PARALLAX (homepage only) =====================
-    const heroShapes = document.querySelectorAll('.hero-shape');
-    if (heroShapes.length && window.innerWidth > 768) {
-        window.addEventListener('mousemove', (e) => {
-            const x = (e.clientX / window.innerWidth - 0.5) * 2;
-            const y = (e.clientY / window.innerHeight - 0.5) * 2;
-            heroShapes.forEach((s, i) => {
-                const speed = (i + 1) * 10;
-                s.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
-            });
-        }, { passive: true });
-    }
-
-    // ===================== CARD TILT EFFECT =====================
-    if (window.innerWidth > 1024) {
-        document.querySelectorAll('.exp-card, .trust-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const r = card.getBoundingClientRect();
-                const rx = (e.clientY - r.top - r.height / 2) / 20;
-                const ry = (r.left + r.width / 2 - e.clientX) / 20;
-                card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-            });
-        });
-    }
 
     // ===================== LAZY LOAD MAP =====================
     const mapWrapper = document.querySelector('.map-wrapper');
@@ -286,12 +220,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { rootMargin: '200px' });
         mapObs.observe(mapWrapper);
     }
-
-    // ===================== CONSOLE BRANDING =====================
-    console.log(
-        '%c🔧 Carlos Silva & Alexandra Pires, Lda %c\n%cA oficina que trata o seu carro como se fosse nosso.\nChaves, Portugal • Emergência 24h',
-        'font-size:1.2rem;font-weight:bold;color:#e8a838;background:#0a1628;padding:10px 16px;border-radius:8px 8px 0 0;',
-        '',
-        'font-size:.85rem;color:#8899b4;background:#0a1628;padding:8px 16px;border-radius:0 0 8px 8px;'
-    );
 });

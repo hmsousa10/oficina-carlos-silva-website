@@ -11,6 +11,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://oficinacarlos-silva.pt/">
+    <meta property="og:title" content="Carlos Silva & Alexandra Pires — Oficina de Confiança em Chaves">
+    <meta property="og:description" content="A oficina que trata o seu carro como se fosse nosso. Honestidade, preços justos e SOS 24h em Chaves.">
+    <meta property="og:image" content="assets/oficina-exterior.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Carlos Silva & Alexandra Pires — Oficina de Confiança">
+    <meta property="twitter:description" content="Especialistas em mecânica geral e clássicos. Emergência 24h em Chaves.">
+    <meta property="twitter:image" content="assets/oficina-exterior.png">
 </head>
 <body data-page="home" class="loading">
 
@@ -38,12 +51,12 @@
             </p>
             <div class="hero-ctas">
                 <a href="contacto.html" class="btn btn-primary">Marcar Serviço <i class="fas fa-arrow-right"></i></a>
-                <a href="tel:+351276107091" class="btn btn-outline"><i class="fas fa-phone-volume"></i> Emergência 24h</a>
+                <a href="tel:+351935593673" class="btn btn-outline"><i class="fas fa-phone-volume"></i> Emergência 24h</a>
             </div>
             <div class="hero-languages">
-                <span class="lang-tag">🇵🇹 Português</span>
-                <span class="lang-tag">🇪🇸 Español</span>
-                <span class="lang-tag">🇬🇧 English</span>
+                <span class="lang-tag active">🇵🇹 Português</span>
+                <a href="es/index.html" class="lang-tag">🇪🇸 Español</a>
+                <a href="en/index.html" class="lang-tag">🇬🇧 English</a>
                 <span class="lang-label">— Falamos a sua língua</span>
             </div>
         </div>
@@ -61,7 +74,7 @@
                 <span class="stat-label">Anos de Experiência</span>
             </div>
             <div class="stat-item">
-                <span class="stat-number"><span class="counter" data-target="5000">0</span><span class="stat-suffix">+</span></span>
+                <span class="stat-number"><span class="counter" data-target="8500">0</span><span class="stat-suffix">+</span></span>
                 <span class="stat-label">Carros Reparados</span>
             </div>
             <div class="stat-item">
@@ -69,7 +82,7 @@
                 <span class="stat-label">Avaliação Google</span>
             </div>
             <div class="stat-item">
-                <span class="stat-number"><span class="counter" data-target="95">0</span><span class="stat-suffix">+</span></span>
+                <span class="stat-number"><span class="counter" data-target="1200">0</span><span class="stat-suffix">+</span></span>
                 <span class="stat-label">Clientes Satisfeitos</span>
             </div>
         </div>
@@ -113,7 +126,7 @@
             <span class="section-label">O QUE FAZEMOS</span>
             <h2 class="section-title">Os Nossos <span class="gradient-text">Serviços</span></h2>
             <p class="section-description">Tudo o que o seu carro precisa, num só lugar. Da mecânica geral ao restauro de clássicos.</p>
-            <div class="services-grid" style="grid-template-columns:repeat(4,1fr)">
+            <div class="services-grid">
                 <div class="service-card fade-in" data-service="mecanica">
                     <div class="service-icon"><i class="fas fa-wrench"></i></div>
                     <h3>Mecânica Geral</h3>
@@ -277,6 +290,48 @@
         </div>
     </section>
 
+    <!-- ===================== RESULTS SHOWCASE ===================== -->
+    <section class="section">
+        <div class="container">
+            <span class="section-label">O NOSSO TRABALHO</span>
+            <h2 class="section-title">Resultados que <span class="gradient-text">Orgulham</span></h2>
+            <p class="section-description">A excelência está nos detalhes. Veja alguns dos nossos trabalhos de restauro e reconstrução.</p>
+            
+            <div class="results-grid">
+                <div class="result-card fade-in">
+                    <div class="result-img-wrapper">
+                        <img src="assets/BMW_E30_Clássico_em_Restauro.jpg" alt="BMW E30 em restauro">
+                        <div class="result-badge">Restauro Clássico</div>
+                    </div>
+                    <div class="result-info">
+                        <h3>BMW E30</h3>
+                        <p>Recuperação total de mecânica e componentes originais.</p>
+                    </div>
+                </div>
+                <div class="result-card fade-in">
+                    <div class="result-img-wrapper">
+                        <img src="assets/Motor_Clássico_Impecavelmente_Limpo.jpg" alt="Motor clássico limpo">
+                        <div class="result-badge">Mecânica de Precisão</div>
+                    </div>
+                    <div class="result-info">
+                        <h3>Motor Mercedes</h3>
+                        <p>Limpeza técnica e reconstrução de motor clássico.</p>
+                    </div>
+                </div>
+                <div class="result-card fade-in">
+                    <div class="result-img-wrapper">
+                        <img src="assets/Bloco_de_motor_retificado_e_pintado.jpg" alt="Bloco de motor retificado">
+                        <div class="result-badge">Reconstrução</div>
+                    </div>
+                    <div class="result-info">
+                        <h3>Bloco de Motor</h3>
+                        <p>Retificação completa, pintura e montagem de raiz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ===================== LOCATION MAP ===================== -->
     <section class="section section-alt">
         <div class="container">
@@ -315,7 +370,7 @@
             <p>Fale connosco hoje — sem compromisso, sem surpresas.</p>
             <div class="cta-btns">
                 <a href="contacto.html" class="btn btn-primary">Contactar Agora <i class="fas fa-arrow-right"></i></a>
-                <a href="tel:+351276107091" class="btn btn-outline"><i class="fas fa-phone"></i> Ligar</a>
+                <a href="tel:+351935593673" class="btn btn-outline"><i class="fas fa-phone"></i> Ligar</a>
             </div>
         </div>
     </section>
